@@ -1,4 +1,5 @@
-# Pubblica il sito su GitHub Pages a ogni modifica del ramo main.
+# Pubblica il sito su GitHub Pages a ogni modifica del ramo main
+# (anche quelle salvate dal pannello di gestione /admin).
 name: Pubblica il sito
 
 on:
@@ -30,6 +31,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

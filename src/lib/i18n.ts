@@ -5,11 +5,11 @@ import sito from '../data/sito.json';
 export type Lang = 'it' | 'en';
 export const LINGUE: Lang[] = ['it', 'en'];
 
-export type Pagina = 'home' | 'opere' | 'opera' | 'artista' | 'allestimenti' | 'contatti';
+export type Pagina = 'home' | 'opere' | 'opera' | 'artista' | 'allestimenti' | 'contatti' | 'privacy';
 
 const PERCORSI: Record<Lang, Record<Exclude<Pagina, 'opera'>, string>> = {
-  it: { home: '', opere: 'opere/', artista: 'artista/', allestimenti: 'allestimenti/', contatti: 'contatti/' },
-  en: { home: 'en/', opere: 'en/works/', artista: 'en/artist/', allestimenti: 'en/exhibitions/', contatti: 'en/contact/' },
+  it: { home: '', opere: 'opere/', artista: 'artista/', allestimenti: 'allestimenti/', contatti: 'contatti/', privacy: 'privacy/' },
+  en: { home: 'en/', opere: 'en/works/', artista: 'en/artist/', allestimenti: 'en/exhibitions/', contatti: 'en/contact/', privacy: 'en/privacy/' },
 };
 
 /** Indirizzo di una pagina nella lingua scelta. Per una singola opera passare l'id. */
@@ -29,12 +29,8 @@ export const T = {
     tecnica: 'Tecnica', misure: 'Misure', data: 'Data', serie: 'Serie', dettagli: 'Dettagli',
     precedente: 'Opera precedente', successiva: 'Opera successiva', tutteOpere: 'Tutte le opere', altreOpere: 'Altre opere',
     operaDi: 'Opera di', inStudio: 'In studio', allestimentiTitolo: 'Allestimenti',
-    contattiTitolo: 'Contatti', contattiTesto: 'Per informazioni sulle opere, mostre e collaborazioni, scrivi qui: il messaggio arriva direttamente all’artista.',
-    campoNome: 'Nome e cognome', campoEmail: 'La tua email', campoMessaggio: 'Messaggio', invia: 'Invia il messaggio', invio: 'Invio in corso…',
-    inviato: 'Grazie, il messaggio è stato inviato. Riceverai risposta all’indirizzo indicato.', errore: 'Il messaggio non è partito. Riprova tra qualche minuto.',
-    consenso: 'Acconsento all’uso dei miei dati solo per ricevere una risposta a questo messaggio.',
-    notaPrivacy: 'I dati inviati servono soltanto a rispondere al messaggio e vengono inoltrati via email tramite il servizio Web3Forms. Non vengono usati per altri scopi né ceduti a terzi.',
-    moduloInAttivazione: 'Il modulo è in fase di attivazione: sarà disponibile a breve.',
+    contattiTitolo: 'Contatti', contattiTesto: 'Per informazioni sulle opere, sulle mostre e sulle collaborazioni puoi scrivere direttamente all’artista.',
+    scrivi: 'Scrivi una email', chiama: 'Telefono', contattiInArrivo: 'I recapiti diretti saranno pubblicati a breve. Nel frattempo, scrivi su Instagram.',
     nonTrovata: 'Questa pagina non esiste', nonTrovataTesto: 'L’indirizzo potrebbe essere cambiato. Da qui puoi',
     vediTutte: 'vedere tutte le opere', o: 'o', tornaInizio: 'tornare all’inizio', paginaNonTrovata: 'Pagina non trovata',
     ritrattoAlt: 'Ritratto dell’artista nel suo studio di avvocato',
@@ -49,12 +45,8 @@ export const T = {
     tecnica: 'Medium', misure: 'Dimensions', data: 'Date', serie: 'Series', dettagli: 'Details',
     precedente: 'Previous work', successiva: 'Next work', tutteOpere: 'All works', altreOpere: 'Other works',
     operaDi: 'A work by', inStudio: 'In the studio', allestimentiTitolo: 'Exhibitions',
-    contattiTitolo: 'Contact', contattiTesto: 'For information about the works, exhibitions and collaborations, write here: your message goes straight to the artist.',
-    campoNome: 'Full name', campoEmail: 'Your email', campoMessaggio: 'Message', invia: 'Send message', invio: 'Sending…',
-    inviato: 'Thank you, your message has been sent. You will receive a reply at the address you gave.', errore: 'The message could not be sent. Please try again in a few minutes.',
-    consenso: 'I agree to my data being used only to reply to this message.',
-    notaPrivacy: 'Your details are used only to reply to your message and are forwarded by email through the Web3Forms service. They are not used for any other purpose or shared with third parties.',
-    moduloInAttivazione: 'The form is being activated and will be available soon.',
+    contattiTitolo: 'Contact', contattiTesto: 'For information about the works, exhibitions and collaborations, you can write to the artist directly.',
+    scrivi: 'Send an email', chiama: 'Phone', contattiInArrivo: 'Direct contact details will be published soon. In the meantime, write on Instagram.',
     nonTrovata: 'This page does not exist', nonTrovataTesto: 'The address may have changed. From here you can',
     vediTutte: 'see all the works', o: 'or', tornaInizio: 'go back to the start', paginaNonTrovata: 'Page not found',
     ritrattoAlt: 'Portrait of the artist in his law office',

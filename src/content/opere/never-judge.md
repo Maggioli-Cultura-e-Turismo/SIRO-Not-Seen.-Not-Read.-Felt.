@@ -16,11 +16,7 @@ en:
   misureTesto: Diptych, two canvases of 40 × 60 cm
   data: October 2026
   didascalia: |-
-    I do not ask to be understood, but not to be judged before I have even been heard. What you see is not necessarily what I mean. Words can be read, interpreted, misunderstood. But their deepest meaning belongs to the one who created them.
-
-    In this diptych, judgement collides with knowledge, appearance with intention. Two canvases, two perspectives, a single provocation: how can you judge what you cannot see?
+    I imagined this diptych as an exchange between the one who looks and the one who is looked at. At the top I wrote You judge what you see, and below What about what I mean. I chose bright pink to deliver the first line at once and grey to lower the tone of the second, using the same black for both. In the space between the two canvases I left the time that passes between forming an idea of someone and letting them speak.
 ---
 
-Non chiedo di essere capito, ma di non essere giudicato prima ancora di essere ascoltato. Ciò che vedi non è necessariamente ciò che intendo. Le parole possono essere lette, interpretate, fraintese. Ma il loro significato più profondo appartiene a chi le ha create.
-
-In questo dittico il giudizio si scontra con la conoscenza, l’apparenza con l’intenzione. Due tele, due prospettive, una sola provocazione: come puoi giudicare ciò che non sai vedere?
+Ho immaginato questo dittico come uno scambio di battute tra chi guarda e chi viene guardato. Sopra ho scritto You judge what you see, «Giudichi ciò che vedi», e sotto What about what I mean, «E quello che intendo dire?». Ho scelto il rosa acceso per far arrivare subito la prima battuta e il grigio per abbassare il tono della seconda, usando lo stesso nero per entrambe. Nello spazio tra le due tele ho lasciato il tempo che passa tra il farsi un’idea di qualcuno e il lasciargli la parola.

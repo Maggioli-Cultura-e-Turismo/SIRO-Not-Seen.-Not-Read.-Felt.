@@ -1,0 +1,115 @@
+---
+// Pagina "Privacy e note legali". Bozza da far convalidare all'artista.
+// Nome del titolare, data di aggiornamento ed eventuale partita IVA: src/data/sito.json, voce "titolare".
+// Email: voce "contatti.email" (finché è vuota, qui compare il rimando alla pagina Contatti).
+import Base from '../layouts/Base.astro';
+import sito from '../data/sito.json';
+import { percorso, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const it = lang === 'it';
+const nome = sito.titolare?.nome ?? '';
+const agg = sito.titolare?.aggiornamento ?? '';
+const piva = (sito.titolare?.partitaIva ?? '').trim();
+const contatti = percorso(lang, 'contatti');
+const github = 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement';
+const meta = 'https://privacycenter.instagram.com/policy';
+const garante = 'https://www.garanteprivacy.it';
+---
+<Base lang={lang} titolo={it ? 'Privacy e note legali' : 'Privacy and legal notice'} alternativa={percorso(it ? 'en' : 'it', 'privacy')}>
+  <article class="testo-pagina legale">
+    {it ? (
+      <>
+        <h1>Privacy e note legali</h1>
+        <p class="lead">In breve: questo sito non usa cookie, non ha moduli e non raccoglie dati di chi lo visita. Qui sotto trovi i dettagli.</p>
+
+        <h2>Informativa sul trattamento dei dati personali</h2>
+        <h3>Titolare del trattamento</h3>
+        <p>{nome}, in arte SIRO. Per qualsiasi richiesta sulla privacy puoi scrivere ai recapiti indicati nella pagina <a href={contatti}>Contatti</a>.</p>
+
+        <h3>Dati raccolti durante la navigazione</h3>
+        <p>Il sito non usa strumenti di statistica né di profilazione e non chiede di inserire dati. Il servizio che lo ospita, GitHub Pages di GitHub, Inc., registra però per motivi tecnici e di sicurezza alcuni dati di connessione, come l’indirizzo IP, il tipo di browser, la data e l’ora della visita. Questi dati sono trattati da GitHub secondo la propria <a href={github} rel="noopener">informativa sulla privacy</a>, anche negli Stati Uniti, con le garanzie per il trasferimento dei dati da essa indicate.</p>
+
+        <h3>Dati che invii tu</h3>
+        <p>Se scrivi all’artista per email o tramite Instagram, i dati che comunichi (ad esempio nome, indirizzo email e contenuto del messaggio) sono usati soltanto per risponderti e per dare seguito alla tua richiesta. La base giuridica è la tua richiesta stessa e l’interesse a darle risposta (art. 6, par. 1, lett. b e f del Regolamento UE 2016/679). I dati non sono ceduti a terzi né usati per invii promozionali e sono conservati per il tempo necessario alla corrispondenza.</p>
+
+        <h3>Cookie e memoria del browser</h3>
+        <p>Il sito non installa cookie, né tecnici né di profilazione, e per questo non mostra un banner. Per non ripetere l’animazione d’apertura a ogni pagina, salva nella memoria temporanea del browser una sola indicazione tecnica, che non ti identifica e si cancella quando chiudi la finestra. I caratteri tipografici sono caricati dal sito stesso, senza servizi esterni.</p>
+
+        <h3>Link ad altri siti</h3>
+        <p>Il link a Instagram porta su una piattaforma di Meta Platforms, che tratta i dati secondo la propria <a href={meta} rel="noopener">informativa</a>. Questo sito non incorpora contenuti di Instagram.</p>
+
+        <h3>I tuoi diritti</h3>
+        <p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, di correggerli o cancellarli, di limitarne il trattamento o di opporti (artt. 15-22 del Regolamento UE 2016/679). Hai anche il diritto di presentare reclamo al <a href={garante} rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+        <h2>Note legali</h2>
+        <h3>Titolare del sito</h3>
+        <p>{nome}, in arte SIRO.{piva && ` Partita IVA ${piva}.`}</p>
+
+        <h3>Diritti sulle opere e sui contenuti</h3>
+        <p>Le opere, le loro immagini e i testi di questo sito sono di SIRO e sono protetti dalla legge sul diritto d’autore (legge 22 aprile 1941, n. 633). Ne è vietata la riproduzione, anche parziale, e ogni uso commerciale senza autorizzazione scritta. Resta libera la citazione di brevi parti a fini di critica, discussione o recensione, indicando l’autore e la fonte.</p>
+
+        <h3>Immagini degli allestimenti</h3>
+        <p>Alcune immagini della sezione Allestimenti sono simulazioni digitali, realizzate per mostrare come le opere possono apparire in uno spazio espositivo.</p>
+
+        <h3>Nomi e marchi citati</h3>
+        <p>I nomi di artisti, persone e marchi che compaiono nelle opere e nei testi sono usati a fini artistici e di omaggio e appartengono ai rispettivi titolari, che non hanno partecipato né approvato le opere.</p>
+
+        <h3>Link esterni</h3>
+        <p>I siti raggiungibili tramite link non sono gestiti dal titolare, che non risponde dei loro contenuti.</p>
+
+        <p class="aggiornamento">Ultimo aggiornamento: {agg}.</p>
+      </>
+    ) : (
+      <>
+        <h1>Privacy and legal notice</h1>
+        <p class="lead">In short: this site uses no cookies, has no forms and collects no data from its visitors. The details are below.</p>
+
+        <h2>Privacy notice</h2>
+        <h3>Data controller</h3>
+        <p>{nome}, known as SIRO. For any privacy request, you can write using the details on the <a href={contatti}>Contact</a> page.</p>
+
+        <h3>Data collected while browsing</h3>
+        <p>The site uses no analytics or profiling tools and does not ask you to enter any data. However, the service that hosts it, GitHub Pages by GitHub, Inc., records some connection data for technical and security reasons, such as your IP address, browser type and the date and time of your visit. GitHub processes this data under its own <a href={github} rel="noopener">privacy statement</a>, including in the United States, with the transfer safeguards it describes.</p>
+
+        <h3>Data you send</h3>
+        <p>If you write to the artist by email or on Instagram, the details you share (for example your name, email address and message) are used only to reply to you and to follow up on your request. The legal basis is your request itself and the interest in answering it (Article 6(1)(b) and (f) of EU Regulation 2016/679). Your data is not passed on to third parties or used for marketing, and it is kept only as long as the correspondence requires.</p>
+
+        <h3>Cookies and browser storage</h3>
+        <p>The site sets no cookies, either technical or profiling, which is why it shows no banner. So as not to repeat the opening animation on every page, it saves a single technical marker in your browser’s temporary storage; it does not identify you and is deleted when you close the window. Fonts are served by the site itself, without external services.</p>
+
+        <h3>Links to other sites</h3>
+        <p>The Instagram link leads to a platform run by Meta Platforms, which processes data under its own <a href={meta} rel="noopener">policy</a>. This site does not embed any Instagram content.</p>
+
+        <h3>Your rights</h3>
+        <p>You may at any time ask to access, correct or delete your data, to restrict its processing or to object to it (Articles 15–22 of EU Regulation 2016/679). You also have the right to lodge a complaint with the Italian data protection authority, the <a href={garante} rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+        <h2>Legal notice</h2>
+        <h3>Site owner</h3>
+        <p>{nome}, known as SIRO.{piva && ` VAT number ${piva}.`}</p>
+
+        <h3>Rights in the works and content</h3>
+        <p>The works, their images and the texts on this site belong to SIRO and are protected by Italian copyright law (Law no. 633 of 22 April 1941). Reproduction, in whole or in part, and any commercial use are forbidden without written permission. Short quotations for criticism, discussion or review are allowed, provided the author and source are credited.</p>
+
+        <h3>Exhibition images</h3>
+        <p>Some images in the Exhibitions section are digital simulations, made to show how the works might look in an exhibition space.</p>
+
+        <h3>Names and trademarks</h3>
+        <p>The names of artists, people and brands that appear in the works and texts are used for artistic purposes and as homage, and belong to their respective owners, who have neither taken part in nor endorsed the works.</p>
+
+        <h3>External links</h3>
+        <p>Sites reached through links are not managed by the site owner, who is not responsible for their content.</p>
+
+        <p class="aggiornamento">Last updated: 15 December 2026.</p>
+      </>
+    )}
+  </article>
+</Base>
+
+<style>
+  .legale { max-width: 44rem; }
+  .legale h2 { margin-top: 3rem; }
+  .legale h3 { margin: 1.8rem 0 0.4rem; font-size: 1.1rem; }
+  .legale p { margin: 0 0 0.8rem; }
+  .legale .aggiornamento { margin-top: 3rem; font-size: 0.9rem; opacity: 0.75; }
+</style>

@@ -44,9 +44,14 @@
       }
     }
   },
-  "moduloContatti": {
-    "accessKey": "",
-    "oggetto": "Nuovo messaggio dal sito di Siro"
+  "pareteApertura": "blu",
+  "contatti": {
+    "email": "",
+    "telefono": ""
   },
-  "pareteApertura": "blu"
+  "titolare": {
+    "nome": "Roberto Simeone",
+    "aggiornamento": "15 dicembre 2026",
+    "partitaIva": ""
+  }
 }

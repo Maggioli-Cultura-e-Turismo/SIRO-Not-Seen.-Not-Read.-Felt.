@@ -130,7 +130,7 @@ Nota: se il repository si chiama `<tuo-utente>.github.io`, in `pubblica.yml` met
 
 - **Colore delle sale in Home**: nel file di ogni capitolo, campo `parete` (bianco, giallo, rosso, verde, azzurro, blu, fucsia, nero). La sala di Felt e quelle dei titoli dei progetti si impostano in `src/data/sito.json` (`pareteApertura`, `progetti[].parete`). I colori sono presi dalle tele e definiti in `src/styles/global.css`.
 - **Introduzione "stencil"**: compare alla prima visita di ogni sessione, dura meno di 2 secondi, si salta con un clic o un tasto e non compare per chi ha ridotto le animazioni nel sistema.
-- **Modulo contatti**: incollare la chiave di Web3Forms in `src/data/sito.json`, voce `moduloContatti.accessKey`.
+- **Contatti**: email e telefono si scrivono in `src/data/sito.json`, voce `contatti` (se vuoti non compaiono). Nessun modulo, nessuna chiave.
 
 ### Aggiornamento del 9 novembre 2026
 
@@ -139,3 +139,16 @@ Nota: se il repository si chiama `<tuo-utente>.github.io`, in `pubblica.yml` met
 - **Da verificare**: "Bred" o "Bread"; foto di Hockney forse parziale; consenso a pubblicare un’opera con il nome di una persona (Ludovica).
 - **Biografia** "Prima di SIRO" in italiano e inglese (traduzione da far rileggere).
 - **Instagram** @siroverseart in apertura della pagina Contatti (`instagram` in `src/data/sito.json`).
+
+## Pannello di gestione (/admin)
+
+Il sito ha un pannello per aggiungere e modificare opere, allestimenti e biografia senza toccare i file: `https://<indirizzo-del-sito>/admin/`.
+
+- **Accesso**: con un token personale di GitHub (Fine-grained token) che abbia accesso al solo repository del sito, permesso **Contents: Read and write**. Il token si incolla una volta; il pannello lo ricorda su quel browser. Dal menu account, "Accedi con il Dispositivo Mobile" mostra un codice QR per portare l'accesso sul telefono.
+- **Salvataggio**: ogni salvataggio scrive nel repository e fa partire la pubblicazione. Il sito si aggiorna in 2-3 minuti.
+- **Foto**: vengono convertite in WebP e ridotte a 2400 pixel prima del caricamento.
+- **Quando il repository passa all'account di SIRO**: aggiornare `repo:` in `public/admin/config.yml`.
+
+## Traduzioni in inglese
+
+Le traduzioni si inseriscono a mano, nella sezione **Inglese** di ogni scheda del pannello (ad esempio incollando il testo tradotto con un assistente di intelligenza artificiale). Se un campo inglese resta vuoto, la versione inglese del sito mostra il testo italiano. Le traduzioni già presenti nei file restano invariate.

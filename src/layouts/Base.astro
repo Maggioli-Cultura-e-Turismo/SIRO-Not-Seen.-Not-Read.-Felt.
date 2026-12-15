@@ -93,6 +93,7 @@ const voci = (['home', 'opere', 'artista', 'allestimenti', 'contatti'] as const)
       </main>
       <footer class="piede">
         <p>© {new Date().getFullYear()} {sito.nome}.</p>
+        <p><a href={percorso(lang, 'privacy')}>{lang === 'it' ? 'Privacy e note legali' : 'Privacy and legal notice'}</a></p>
       </footer>
     </div>
     <script>

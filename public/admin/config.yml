@@ -1,0 +1,163 @@
+# Pannello di gestione del sito di SIRO (Sveltia CMS).
+# Le modifiche salvate qui vengono scritte nel repository GitHub e pubblicate in 2-3 minuti.
+
+backend:
+  name: github
+  repo: lucaloorenzini/SIRO-Not-Seen.-Not-Read.-Felt.   # da cambiare quando il repository passa all'account di SIRO
+  branch: main
+  auth_methods: [token]                              # accesso con token personale di GitHub
+  commit_messages:
+    create: 'Nuova opera: {{slug}}'
+    update: 'Aggiornata: {{slug}}'
+    delete: 'Eliminata: {{slug}}'
+    uploadMedia: 'Nuova immagine: {{path}}'
+    deleteMedia: 'Immagine eliminata: {{path}}'
+
+media_folder: src/assets
+public_folder: /src/assets
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      # le foto dal telefono vengono alleggerite prima del caricamento
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
+collections:
+  - name: opere
+    label: Opere
+    label_singular: Opera
+    description: >-
+      Ogni voce è una scheda del sito. Compila i campi in italiano e, nella sezione Inglese, incolla la traduzione.
+      La foto deve mostrare solo la tela, senza scritte aggiunte.
+    folder: src/content/opere
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{titolo}}-{{uuid_shorter}}'
+    media_folder: ../../assets/opere
+    public_folder: ../../assets/opere
+    summary: '{{titolo}} · {{data}}'
+    sortable_fields: [ordine, titolo]
+    view_groups:
+      - { name: serie, label: Serie, field: serie }
+    fields:
+      - { name: titolo, label: Titolo, widget: string }
+      - name: immagine
+        label: Foto dell'opera
+        widget: image
+        hint: Solo la tela, dritta e ben illuminata, senza didascalia scritta sopra.
+      - name: serie
+        label: Serie
+        widget: select
+        options:
+          - { value: felt, label: 'Not seen, not read, felt' }
+          - { value: dont-judge, label: 'Don’t judge' }
+          - { value: money, label: Money }
+          - { value: ljubav, label: Ljubav }
+          - { value: parole-e-potere, label: Parole e potere }
+          - { value: griglie-di-lettere, label: Griglie di lettere }
+          - { value: wool, label: Wool }
+          - { value: art, label: Art }
+          - { value: altre-opere, label: Altre opere }
+          - { value: su-richiesta, label: Custom work }
+        default: altre-opere
+      - { name: tecnica, label: Tecnica, widget: string, required: false, hint: 'Es. Olio su acrilico' }
+      - { name: altezza, label: Altezza (cm), widget: number, value_type: int, required: false }
+      - { name: base, label: Base (cm), widget: number, value_type: int, required: false }
+      - name: misureTesto
+        label: Misure per dittici e polittici
+        widget: string
+        required: false
+        hint: 'Solo se servono, es. Dittico, due tele da 40 × 60 cm. Altezza e base restano per la scala in galleria.'
+      - { name: data, label: Data, widget: string, required: false, hint: 'Es. Novembre 2026' }
+      - name: body
+        label: Didascalia (italiano)
+        widget: markdown
+        required: false
+        hint: Il racconto dell'opera, da 2 a 5 frasi.
+      - name: alt
+        label: Descrizione per chi non vede l'immagine
+        widget: text
+        hint: Una frase con colori e parole dipinte. Serve all'accessibilità e a Google.
+      - name: ordine
+        label: Posizione in galleria
+        widget: number
+        value_type: float
+        default: 100
+        hint: Numeri più bassi in alto. Per una nuova opera lascia 100, verrà messa in fondo.
+      - { name: pubblicata, label: Visibile sul sito, widget: boolean, default: true }
+      - name: dettagli
+        label: Foto di dettaglio
+        widget: list
+        required: false
+        collapsed: true
+        fields:
+          - { name: immagine, label: Foto, widget: image }
+          - { name: alt, label: Descrizione, widget: string }
+      - name: en
+        label: Inglese
+        widget: object
+        collapsed: true
+        required: false
+        hint: Incolla qui le traduzioni. Se un campo resta vuoto, la versione inglese del sito mostra il testo italiano.
+        fields:
+          - { name: titolo, label: Titolo (solo se diverso), widget: string, required: false }
+          - { name: tecnica, label: Medium, widget: string, required: false }
+          - { name: misureTesto, label: Dimensions (polyptychs), widget: string, required: false }
+          - { name: data, label: Date, widget: string, required: false }
+          - { name: didascalia, label: Caption, widget: text, required: false }
+          - { name: alt, label: Image description, widget: text, required: false }
+      - { name: note, label: Note interne (non compaiono sul sito), widget: text, required: false }
+
+  - name: allestimenti
+    label: Allestimenti
+    label_singular: Allestimento
+    folder: src/content/allestimenti
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: 'sala-{{uuid_shorter}}'
+    media_folder: ../../assets/allestimenti
+    public_folder: ../../assets/allestimenti
+    summary: '{{titolo}}'
+    sortable_fields: [ordine, titolo]
+    fields:
+      - { name: titolo, label: Titolo, widget: string }
+      - { name: immagine, label: Foto, widget: image }
+      - { name: alt, label: Descrizione per chi non vede l'immagine, widget: text }
+      - { name: ordine, label: Posizione, widget: number, value_type: int, default: 100 }
+      - name: en
+        label: Inglese
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: titolo, label: Title, widget: string, required: false }
+          - { name: alt, label: Image description, widget: text, required: false }
+
+  - name: pagine
+    label: Biografia
+    files:
+      - name: artista
+        label: Pagina Artista
+        file: src/content/pagine/artista.md
+        fields:
+          - { name: titolo, label: Titolo, widget: string }
+          - { name: sottotitolo, label: Sottotitolo, widget: string, required: false }
+          - { name: body, label: Biografia (italiano), widget: markdown }
+          - name: en
+            label: Inglese
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titolo, label: Title, widget: string, required: false }
+              - { name: sottotitolo, label: Subtitle, widget: string, required: false }
+              - { name: testo, label: Biography, widget: text, required: false }

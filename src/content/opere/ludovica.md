@@ -11,7 +11,8 @@ note: 'Didascalia senza data. Opera su commissione con un nome di persona: verif
 en:
   alt: The name LUDOVICA in pink letters over a white ground covered in coloured circles.
   tecnica: Acrylic and oil
-  didascalia: Customised on request.
+  didascalia: |-
+    Customised work made on request.
 ---
 
 Opera personalizzata su richiesta.

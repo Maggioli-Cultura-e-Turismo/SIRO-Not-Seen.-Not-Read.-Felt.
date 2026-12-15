@@ -13,11 +13,7 @@ en:
   tecnica: Acrylic and oil
   data: October 2026
   didascalia: |-
-    I invite you not to judge what you do not understand. The words intertwine, break off and escape an immediate reading. That is precisely the provocation: how can you judge something whose meaning you do not know?
-
-    My art does not claim to be understood, but to be felt.
+    I thought about how easily I form an idea of someone from a few details. On muted pink and green I wrote YOU JUDGE? in fuchsia, keeping black for the question mark so that the eye would stop there. I let the second sentence, YOU DON’T KNOW, break off at the edge. I was interested in the fact that, in completing it in their head, the viewer catches themselves doing exactly what the painting asks them to question.
 ---
 
-Ti invito a non giudicare ciò che non comprendi. Le parole si intrecciano, si interrompono e sfuggono a una lettura immediata. È proprio questa la provocazione: come puoi giudicare ciò di cui non conosci il significato?
-
-La mia arte non pretende di essere capita, ma di essere sentita.
+Ho pensato alla facilità con cui mi faccio un’idea di qualcuno a partire da pochi dettagli. Sul rosa e sul verde smorzati ho scritto YOU JUDGE?, «Giudichi?», in fucsia, riservando il nero al punto interrogativo perché fosse lì che lo sguardo si fermava. Ho lasciato che la seconda frase, YOU DON’T KNOW, «Non sai», si interrompesse sul bordo. Mi interessava che, nel completarla a mente, chi guarda si sorprendesse a fare proprio quello che il quadro gli chiede di mettere in dubbio.

@@ -27,31 +27,36 @@ const opere = defineCollection({
       ordine: z.number(),
       immagine: image(),
       alt: z.string(),
-      tecnica: z.string().optional(),
-      supporto: z.string().optional(),
-      altezza: z.number().optional(), // cm
-      base: z.number().optional(), // cm
+      tecnica: z.string().nullish(),
+      supporto: z.string().nullish(),
+      altezza: z.number().nullish(), // cm
+      base: z.number().nullish(), // cm
       // testo libero per dittici e polittici; se presente sostituisce altezza × base nella didascalia
-      misureTesto: z.string().optional(),
-      data: z.string().optional(),
-      dettagli: z.array(z.object({ immagine: image(), alt: z.string() })).optional(),
+      misureTesto: z.string().nullish(),
+      data: z.string().nullish(),
+      dettagli: z.array(z.object({ immagine: image(), alt: z.string() })).nullish(),
       pubblicata: z.boolean().default(true),
-      note: z.string().optional(), // note interne, non compaiono sul sito
+      note: z.string().nullish(), // note interne, non compaiono sul sito
       en: z
         .object({
-          titolo: z.string().optional(), // solo se diverso dall'italiano
-          alt: z.string().optional(),
-          tecnica: z.string().optional(),
-          misureTesto: z.string().optional(),
-          data: z.string().optional(),
-          didascalia: z.string().optional(), // didascalia estesa in inglese
-          dettagli: z.array(z.string()).optional(), // testi alternativi delle foto di dettaglio
+          titolo: z.string().nullish(), // solo se diverso dall'italiano
+          alt: z.string().nullish(),
+          tecnica: z.string().nullish(),
+          misureTesto: z.string().nullish(),
+          data: z.string().nullish(),
+          didascalia: z.string().nullish(), // didascalia estesa in inglese
+          dettagli: z.array(z.string()).nullish(), // testi alternativi delle foto di dettaglio
+          ritraduci: z.boolean().nullish(), // non più usato, tollerato nei file vecchi
         })
-        .default({}),
+        .nullish()
+        .transform((v) => v ?? {}),
     }),
 });
 
-const testoEn = z.object({ titolo: z.string().optional(), alt: z.string().optional(), testo: z.string().optional(), sottotitolo: z.string().optional() }).default({});
+const testoEn = z
+  .object({ titolo: z.string().nullish(), alt: z.string().nullish(), testo: z.string().nullish(), sottotitolo: z.string().nullish() })
+  .nullish()
+  .transform((v) => v ?? {});
 
 const allestimenti = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/allestimenti' }),
@@ -60,7 +65,7 @@ const allestimenti = defineCollection({
 
 const pagine = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pagine' }),
-  schema: z.object({ titolo: z.string(), sottotitolo: z.string().optional(), en: testoEn }),
+  schema: z.object({ titolo: z.string(), sottotitolo: z.string().nullish(), en: testoEn }),
 });
 
 // Capitoli dei progetti in Home: testo dell'artista + opere abbinate.
